@@ -1,0 +1,105 @@
+./Core/Src/main.c:15:1: error: unknown type name 'TIM_HandleTypeDef'; did you mean 'DMA_HandleTypeDef'?
+   15 | TIM_HandleTypeDef htim3;  /* PWM for ENA / ENB */
+      | ^~~~~~~~~~~~~~~~~
+      | DMA_HandleTypeDef
+arm-none-eabi-gcc "../Core/Src/syscalls.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/syscalls.d" -MT"Core/Src/syscalls.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/syscalls.o"
+../Core/Src/main.c: In function 'main':
+../Core/Src/main.c:30:3: warning: implicit declaration of function 'HAL_TIM_PWM_Start'; did you mean 'HAL_DMA_Start'? [-Wimplicit-function-declaration]
+   30 |   HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);
+      |   ^~~~~~~~~~~~~~~~~
+      |   HAL_DMA_Start
+../Core/Src/main.c:30:29: error: 'TIM_CHANNEL_1' undeclared (first use in this function); did you mean 'DMA_CHANNEL_1'?
+   30 |   HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1);
+      |                             ^~~~~~~~~~~~~
+      |                             DMA_CHANNEL_1
+../Core/Src/main.c:30:29: note: each undeclared identifier is reported only once for each function it appears in
+../Core/Src/main.c:31:29: error: 'TIM_CHANNEL_2' undeclared (first use in this function); did you mean 'DMA_CHANNEL_2'?
+   31 |   HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_2);
+      |                             ^~~~~~~~~~~~~
+      |                             DMA_CHANNEL_2
+../Core/Src/main.c: In function 'motors':
+../Core/Src/main.c:73:3: warning: implicit declaration of function '__HAL_TIM_SET_COMPARE' [-Wimplicit-function-declaration]
+   73 |   __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, (uint32_t)(left  < 0 ? -left  : left));
+      |   ^~~~~~~~~~~~~~~~~~~~~
+arm-none-eabi-gcc "../Core/Src/sysmem.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/sysmem.d" -MT"Core/Src/sysmem.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/sysmem.o"
+arm-none-eabi-gcc "../Core/Src/system_stm32f4xx.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F446xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/system_stm32f4xx.d" -MT"Core/Src/system_stm32f4xx.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/system_stm32f4xx.o"
+../Core/Src/main.c:73:33: error: 'TIM_CHANNEL_1' undeclared (first use in this function); did you mean 'DMA_CHANNEL_1'?
+   73 |   __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_1, (uint32_t)(left  < 0 ? -left  : left));
+      |                                 ^~~~~~~~~~~~~
+      |                                 DMA_CHANNEL_1
+../Core/Src/main.c:74:33: error: 'TIM_CHANNEL_2' undeclared (first use in this function); did you mean 'DMA_CHANNEL_2'?
+   74 |   __HAL_TIM_SET_COMPARE(&htim3, TIM_CHANNEL_2, (uint32_t)(right < 0 ? -right : right));
+      |                                 ^~~~~~~~~~~~~
+      |                                 DMA_CHANNEL_2
+../Core/Src/main.c: In function 'TIM3_Init':
+../Core/Src/main.c:109:3: error: unknown type name 'TIM_OC_InitTypeDef'; did you mean 'DMA_InitTypeDef'?
+  109 |   TIM_OC_InitTypeDef oc = {0};
+      |   ^~~~~~~~~~~~~~~~~~
+      |   DMA_InitTypeDef
+../Core/Src/main.c:113:8: error: request for member 'Instance' in something not a structure or union
+  113 |   htim3.Instance               = TIM3;
+      |        ^
+../Core/Src/main.c:114:8: error: request for member 'Init' in something not a structure or union
+  114 |   htim3.Init.Prescaler         = 89;
+      |        ^
+../Core/Src/main.c:115:8: error: request for member 'Init' in something not a structure or union
+  115 |   htim3.Init.CounterMode       = TIM_COUNTERMODE_UP;
+      |        ^
+../Core/Src/main.c:115:34: error: 'TIM_COUNTERMODE_UP' undeclared (first use in this function)
+  115 |   htim3.Init.CounterMode       = TIM_COUNTERMODE_UP;
+      |                                  ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:116:8: error: request for member 'Init' in something not a structure or union
+  116 |   htim3.Init.Period            = 999;
+      |        ^
+../Core/Src/main.c:117:8: error: request for member 'Init' in something not a structure or union
+  117 |   htim3.Init.ClockDivision     = TIM_CLOCKDIVISION_DIV1;
+      |        ^
+../Core/Src/main.c:117:34: error: 'TIM_CLOCKDIVISION_DIV1' undeclared (first use in this function)
+  117 |   htim3.Init.ClockDivision     = TIM_CLOCKDIVISION_DIV1;
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:118:8: error: request for member 'Init' in something not a structure or union
+  118 |   htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+      |        ^
+../Core/Src/main.c:118:34: error: 'TIM_AUTORELOAD_PRELOAD_DISABLE' undeclared (first use in this function)
+  118 |   htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:119:7: warning: implicit declaration of function 'HAL_TIM_PWM_Init'; did you mean 'HAL_LIN_Init'? [-Wimplicit-function-declaration]
+  119 |   if (HAL_TIM_PWM_Init(&htim3) != HAL_OK) Error_Handler();
+      |       ^~~~~~~~~~~~~~~~
+      |       HAL_LIN_Init
+../Core/Src/main.c:121:5: error: request for member 'OCMode' in something not a structure or union
+  121 |   oc.OCMode     = TIM_OCMODE_PWM1;
+      |     ^
+../Core/Src/main.c:121:19: error: 'TIM_OCMODE_PWM1' undeclared (first use in this function)
+  121 |   oc.OCMode     = TIM_OCMODE_PWM1;
+      |                   ^~~~~~~~~~~~~~~
+../Core/Src/main.c:122:5: error: request for member 'Pulse' in something not a structure or union
+  122 |   oc.Pulse      = 0;
+      |     ^
+../Core/Src/main.c:123:5: error: request for member 'OCPolarity' in something not a structure or union
+  123 |   oc.OCPolarity = TIM_OCPOLARITY_HIGH;
+      |     ^
+../Core/Src/main.c:123:19: error: 'TIM_OCPOLARITY_HIGH' undeclared (first use in this function)
+  123 |   oc.OCPolarity = TIM_OCPOLARITY_HIGH;
+      |                   ^~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:124:5: error: request for member 'OCFastMode' in something not a structure or union
+  124 |   oc.OCFastMode = TIM_OCFAST_DISABLE;
+      |     ^
+../Core/Src/main.c:124:19: error: 'TIM_OCFAST_DISABLE' undeclared (first use in this function)
+  124 |   oc.OCFastMode = TIM_OCFAST_DISABLE;
+      |                   ^~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:125:7: warning: implicit declaration of function 'HAL_TIM_PWM_ConfigChannel' [-Wimplicit-function-declaration]
+  125 |   if (HAL_TIM_PWM_ConfigChannel(&htim3, &oc, TIM_CHANNEL_1) != HAL_OK) Error_Handler();
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~
+../Core/Src/main.c:125:46: error: 'TIM_CHANNEL_1' undeclared (first use in this function); did you mean 'DMA_CHANNEL_1'?
+  125 |   if (HAL_TIM_PWM_ConfigChannel(&htim3, &oc, TIM_CHANNEL_1) != HAL_OK) Error_Handler();
+      |                                              ^~~~~~~~~~~~~
+      |                                              DMA_CHANNEL_1
+../Core/Src/main.c:126:46: error: 'TIM_CHANNEL_2' undeclared (first use in this function); did you mean 'DMA_CHANNEL_2'?
+  126 |   if (HAL_TIM_PWM_ConfigChannel(&htim3, &oc, TIM_CHANNEL_2) != HAL_OK) Error_Handler();
+      |                                              ^~~~~~~~~~~~~
+      |                                              DMA_CHANNEL_2
+make: *** [Core/Src/subdir.mk:34: Core/Src/main.o] Error 1
+"make -j6 all" terminated with exit code 2. Build might be incomplete.
+
+17:10:03 Build Failed. 25 errors, 4 warnings. (took 961ms)
